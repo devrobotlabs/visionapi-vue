@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { belowConfidence, unwrap, useAnalyze } from '@devrobotlab/visionapi-vue';
+import { belowConfidence, unwrap, useAnalyze } from '@devrobotlabs/visionapi-vue';
 
 const emit = defineEmits<{ save: [receipt: Record<string, unknown>] }>();
 

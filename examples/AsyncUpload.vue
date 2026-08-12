@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { unwrap, useTask } from '@devrobotlab/visionapi-vue';
+import { unwrap, useTask } from '@devrobotlabs/visionapi-vue';
 
 const taskId = ref<string | null>(null);
 const submitting = ref(false);

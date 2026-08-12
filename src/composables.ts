@@ -123,7 +123,7 @@ export interface UseAnalyzeReturn extends MutationState<AnalyzeResponse> {
  *
  * ```vue
  * <script setup lang="ts">
- * import { useAnalyze, unwrap } from '@devrobotlab/visionapi-vue';
+ * import { useAnalyze, unwrap } from '@devrobotlabs/visionapi-vue';
  *
  * const { analyze, data, isLoading, error, progress } = useAnalyze();
  *

@@ -8,8 +8,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { unwrap, useAnalyze, useDetect } from '@devrobotlab/visionapi-vue';
-import type { DetectResponse } from '@devrobotlab/visionapi-vue';
+import { unwrap, useAnalyze, useDetect } from '@devrobotlabs/visionapi-vue';
+import type { DetectResponse } from '@devrobotlabs/visionapi-vue';
 
 const file = ref<File | null>(null);
 const guess = ref<DetectResponse | null>(null);

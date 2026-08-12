@@ -3,7 +3,7 @@
 Official Vue 3 composables for [Vision API](https://visionapi.io) — let a user pick an image
 or a PDF and get structured JSON back with a confidence level on every value.
 
-[![npm](https://img.shields.io/npm/v/@devrobotlab/visionapi-vue.svg)](https://www.npmjs.com/package/@devrobotlab/visionapi-vue)
+[![npm](https://img.shields.io/npm/v/@devrobotlabs/visionapi-vue.svg)](https://www.npmjs.com/package/@devrobotlabs/visionapi-vue)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 - **Website** — <https://visionapi.io>
@@ -21,14 +21,14 @@ or a PDF and get structured JSON back with a confidence level on every value.
 credential — anyone who reads it out of your bundle can spend your credits. So these
 composables do **not** talk to `api.visionapi.io`. They talk to **your** endpoint, which
 holds the key and calls the API server-side with
-[`@devrobotlab/visionapi`](https://github.com/devrobotlabs/visionapi-node).
+[`@devrobotlabs/visionapi`](https://github.com/devrobotlabs/visionapi-node).
 
 In Nuxt that endpoint is a file in `server/api/`, and it is also where your own
 authorization, quota and audit trail belong:
 
 ```ts
 // server/api/vision/analyze.post.ts — Nuxt
-import { VisionAPI, VisionAPIError } from '@devrobotlab/visionapi';
+import { VisionAPI, VisionAPIError } from '@devrobotlabs/visionapi';
 
 const vision = new VisionAPI(); // reads VISION_API_KEY, server-side only
 
@@ -65,14 +65,14 @@ The composables expect `POST {baseUrl}/analyze`, `/ask`, `/detect`, and
 ## Install
 
 ```bash
-npm install @devrobotlab/visionapi-vue
+npm install @devrobotlabs/visionapi-vue
 ```
 
 Vue 3.4+. No dependencies of its own.
 
 ```ts
 // main.ts
-import { createVisionAPI } from '@devrobotlab/visionapi-vue';
+import { createVisionAPI } from '@devrobotlabs/visionapi-vue';
 
 app.use(createVisionAPI({ baseUrl: '/api/vision' }));
 ```
@@ -83,7 +83,7 @@ The plugin is optional — every composable takes the same options directly.
 
 ```vue
 <script setup lang="ts">
-import { useAnalyze, unwrap } from '@devrobotlab/visionapi-vue';
+import { useAnalyze, unwrap } from '@devrobotlabs/visionapi-vue';
 
 const { analyze, data, isLoading, error, progress } = useAnalyze();
 
@@ -240,7 +240,7 @@ wrapped, each **cell** inside each row is.
 The helpers cover the common readings:
 
 ```ts
-import { unwrap, value, rows, belowConfidence, atLeast } from '@devrobotlab/visionapi-vue';
+import { unwrap, value, rows, belowConfidence, atLeast } from '@devrobotlabs/visionapi-vue';
 
 unwrap(data.value.result, { dropNull: true })   // { invoice_id: 'A-10422', total: 1284.5, … }
 value(data.value.result, 'total', 0)            // 1284.5, or 0 when absent
@@ -317,7 +317,7 @@ Add the plugin client-side and put the proxy in `server/api/`:
 
 ```ts
 // plugins/vision.client.ts
-import { createVisionAPI } from '@devrobotlab/visionapi-vue';
+import { createVisionAPI } from '@devrobotlabs/visionapi-vue';
 
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.use(createVisionAPI({ baseUrl: '/api/vision' }));

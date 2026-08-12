@@ -8,7 +8,7 @@ export const visionKey: InjectionKey<VisionClientOptions> = Symbol('visionapi');
  * A Vue plugin that gives every composable below it your endpoint's base path and headers.
  *
  * ```ts
- * import { createVisionAPI } from '@devrobotlab/visionapi-vue';
+ * import { createVisionAPI } from '@devrobotlabs/visionapi-vue';
  *
  * app.use(createVisionAPI({
  *   baseUrl: '/api/vision',

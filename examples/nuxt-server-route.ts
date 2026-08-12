@@ -4,10 +4,10 @@
  * Put this at `server/api/vision/[...action].ts` and the composables work with
  * `createVisionAPI({ baseUrl: '/api/vision' })`. It covers all five paths they call.
  *
- *   npm install @devrobotlab/visionapi
+ *   npm install @devrobotlabs/visionapi
  */
 
-import { VisionAPI, VisionAPIError } from '@devrobotlab/visionapi';
+import { VisionAPI, VisionAPIError } from '@devrobotlabs/visionapi';
 import type { H3Event } from 'h3';
 
 // One client for the process. VISION_API_KEY is read at construction and never leaves the
